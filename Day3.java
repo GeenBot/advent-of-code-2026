@@ -8,7 +8,7 @@ public class Day3 {
     public static void main(String[] args) throws FileNotFoundException {
         File file = new File("Day3.txt");
         long startTime = System.nanoTime();
-        System.out.println(problem2(new Scanner(file)) - problem1(new Scanner(file)));
+        System.out.println(problem2(new Scanner(file)));
         long endTime = System.nanoTime();
         System.out.println("Execution time: " + (endTime - startTime) / 1000000 + "ms");
     }
@@ -65,29 +65,36 @@ public class Day3 {
                 }
             }
         }
-        // 0,1   1,4   4,3  3,0
-        // i=0, j=1, l=1, k=4
         int count = 0;
+        int negativeCount = 0;
         for (int height = 0; height <= length - 1; height++) {
             for (int width = 0; width <= length - 1; width++) {
                 if (map[height][width]) {
                     for (int back = 0; back <= width; back++) {
-                        if (height + back == length) break;
+                        if (height + back == length)
+                            break;
                         for (int down = 0; down < length - height; down++) {
-                            if (back == 0 && down == 0) continue;
-                            if (height + down + back == length || width - back + down == length || width + down == length) break;
-                            
+                            if (back == 0 && down == 0)
+                                continue;
+                            if (height + down + back == length || width - back + down == length
+                                    || width + down == length)
+                                break;
+
                             if (map[height + down][width - back] &&
-                                map[height + down + back][width - back + down] &&
-                                map[height + back][width + down]) {
+                                    map[height + down + back][width - back + down] &&
+                                    map[height + back][width + down]) {
                                 count++;
+                                if (back == 0 || down == 0) {
+                                    negativeCount++;
+                                }
                             }
                         }
                     }
                 }
             }
         }
-        return count ;
+        negativeCount /= 2;
+        return count - negativeCount;
     }
     
 }
